@@ -1,10 +1,1 @@
-{
-  "eventos": [
-    {
-      "titulo": "La primera crónica está en camino",
-      "fecha": "Próximamente",
-      "texto": "Los eventos y novedades de Luminescent Tales aparecerán aquí.",
-      "publicado": true
-    }
-  ]
-}
+{"eventos":[{"fecha":"16 de diciembre de 2026","publicado":true,"texto":"Luminescent Tales ya tiene prototipo jugable en Android y PC, en horizontal. Incluye el pueblo vivo de Vela Primera con su taberna de misiones, una mazmorra de cuatro plantas con salas que se descubren al entrar, combate por turnos con cámara de espaldas y los cinco Pulsos, inventario clasificado, tienda por categorías, música, sonido y ajustes. El juego sigue en desarrollo y todavía no hay descarga pública: el crossplay y el online llegarán en fases posteriores.","titulo":"Prototipo 2.1: Vela Primera ya se puede jugar"},{"fecha":"16 de diciembre de 2026","publicado":true,"texto":"Aurora, Crepúsculo, Brasa, Marea y Eco son los cinco Pulsos del mundo. Ningún héroe tiene pulso propio: el pulso pertenece a los ataques, las habilidades y el mundo que les rodea, en un ciclo de fortalezas y debilidades.","titulo":"Los cinco Pulsos ya tienen nombre propio"}]}
