@@ -120,7 +120,9 @@ principal. Debe estar en la raíz del repositorio.
 
 - `index.html`: textos principales y estructura de la página.
 - `styles.css`: aspecto visual.
-- `app.js`: personajes, gestos, pulsos y carga de eventos.
+- `app.js`: personajes, gestos, pulsos, galería y carga de eventos.
+- `galeria-media.js`: imágenes y vídeos de la galería incrustados como datos de
+  texto, para poder publicarlos con la herramienta de subida disponible.
 - `data/eventos.json`: eventos y novedades editables manualmente.
 - `assets/`: carátula, imagen de los héroes y gestos de los personajes.
 - `.nojekyll`: archivo vacío que indica a GitHub Pages que publique la web tal
