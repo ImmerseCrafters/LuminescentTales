@@ -1,8 +1,8 @@
 # Luminescent Tales — web oficial
 
 Web estática de **ImmerseCrafters**, publicada con GitHub Pages. Presenta el
-RPG online, sus seis héroes con nombre por defecto y gestos, las cinco
-naturalezas del mundo con sus fortalezas y debilidades, y una sección de
+RPG online, sus seis héroes con nombre por defecto y gestos, los cinco
+pulsos del mundo con sus fortalezas y debilidades, y una sección de
 eventos y novedades.
 
 - Usuario de GitHub: **ImmerseCrafters**
@@ -120,7 +120,7 @@ principal. Debe estar en la raíz del repositorio.
 
 - `index.html`: textos principales y estructura de la página.
 - `styles.css`: aspecto visual.
-- `app.js`: personajes, gestos, naturalezas y carga de eventos.
+- `app.js`: personajes, gestos, pulsos y carga de eventos.
 - `data/eventos.json`: eventos y novedades editables manualmente.
 - `assets/`: carátula, imagen de los héroes y gestos de los personajes.
 - `.nojekyll`: archivo vacío que indica a GitHub Pages que publique la web tal

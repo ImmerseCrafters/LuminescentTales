@@ -16,9 +16,9 @@ h1{font-size:clamp(2.6rem,7vw,5.5rem);line-height:.95;margin:.2rem 0 1rem;text-s
 .tag{display:inline-block;padding:.15rem .55rem;border:1px solid currentColor;border-radius:999px;font-family:Arial,sans-serif;font-size:.78rem;font-weight:bold}
 .gestures{display:grid;grid-template-columns:repeat(6,1fr);gap:.35rem;margin-top:.8rem}.gestures button{padding:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#090b14;cursor:pointer}.gestures img{aspect-ratio:1;object-fit:cover;object-position:top;width:100%;image-rendering:pixelated}.gestures button.active{outline:2px solid var(--gold)}
 .aurora{color:#ffd76a}.crepusculo{color:#c39bff}.brasa{color:#ff9a4d}.marea{color:#5ee6dd}.eco{color:#e8ecff}
-.natures{grid-template-columns:repeat(5,1fr)}.nature .orb{width:64px;height:64px;border-radius:50%;margin-bottom:1rem;background:radial-gradient(circle at 35% 35%,#fff,currentColor 35%,transparent 72%);box-shadow:0 0 35px currentColor}
+.pulses{grid-template-columns:repeat(5,1fr)}.pulse .orb{width:64px;height:64px;border-radius:50%;margin-bottom:1rem;background:radial-gradient(circle at 35% 35%,#fff,currentColor 35%,transparent 72%);box-shadow:0 0 35px currentColor}
 .cycle{margin-top:2rem;background:var(--panel);border:1px solid var(--gold);border-radius:18px;padding:1.4rem}.cycle-line{font-size:1.1rem}.cycle-line span{color:var(--gold);font-weight:bold}
 .events{display:grid;gap:1rem}.event{background:var(--panel);border-left:4px solid var(--gold);border-radius:12px;padding:1rem 1.2rem}.event time{color:var(--gold);font-family:Arial,sans-serif;font-size:.85rem}
 footer{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding:2rem clamp(1rem,6vw,6rem);border-top:1px solid var(--line);color:var(--muted)}
-@media(max-width:900px){.hero,.split{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr)}.natures{grid-template-columns:repeat(2,1fr)}.cover{max-width:520px;margin:auto}}
-@media(max-width:560px){.grid,.natures{grid-template-columns:1fr}.nav{align-items:flex-start;flex-direction:column}.gestures{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:900px){.hero,.split{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr)}.pulses{grid-template-columns:repeat(2,1fr)}.cover{max-width:520px;margin:auto}}
+@media(max-width:560px){.grid,.pulses{grid-template-columns:1fr}.nav{align-items:flex-start;flex-direction:column}.gestures{grid-template-columns:repeat(3,1fr)}}
