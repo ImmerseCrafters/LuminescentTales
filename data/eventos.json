@@ -1,1 +1,10 @@
-{"eventos":[{"fecha":"Próximamente","publicado":true,"texto":"Los eventos y novedades de Luminescent Tales aparecerán aquí.","titulo":"La primera crónica está en camino"}]}
+{
+  "eventos": [
+    {
+      "titulo": "La primera crónica está en camino",
+      "fecha": "Próximamente",
+      "texto": "Los eventos y novedades de Luminescent Tales aparecerán aquí.",
+      "publicado": true
+    }
+  ]
+}

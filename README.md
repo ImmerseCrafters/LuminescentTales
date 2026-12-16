@@ -1,39 +1,131 @@
 # Luminescent Tales — web oficial
 
-Web estática de ImmerseCrafters, lista para GitHub Pages. Presenta el RPG online, sus seis héroes con nombre por defecto y gestos, las cinco naturalezas del mundo con fortalezas y debilidades, y una sección de eventos editable.
+Web estática de **ImmerseCrafters**, publicada con GitHub Pages. Presenta el
+RPG online, sus seis héroes con nombre por defecto y gestos, las cinco
+naturalezas del mundo con sus fortalezas y debilidades, y una sección de
+eventos y novedades.
 
-Usuario de GitHub: **ImmerseCrafters**. Repositorio: **LuminescentTales**.
+- Usuario de GitHub: **ImmerseCrafters**
+- Repositorio: **LuminescentTales**
+- Web: **https://immersecrafters.github.io/LuminescentTales/**
+- Edición de eventos:
+  **https://github.com/ImmerseCrafters/LuminescentTales/edit/main/data/eventos.json**
 
-## Publicar en GitHub Pages
+La edición es manual y se hace directamente en GitHub. Solo puede guardar
+cambios quien tenga permiso de escritura en el repositorio.
 
-1. Entra en GitHub con la cuenta **ImmerseCrafters** y crea un repositorio llamado `LuminescentTales`, con ese nombre exacto.
-2. Sube todo el contenido de esta carpeta a la rama `main` del repositorio.
-3. En el repositorio, entra en **Settings → Pages** y elige **Deploy from a branch**, rama `main`, carpeta `/ (root)`.
-4. GitHub publicará la web en **https://immersecrafters.github.io/LuminescentTales/**.
-   - El panel de edición quedará en **https://immersecrafters.github.io/LuminescentTales/admin/**.
+## Editar eventos y novedades manualmente
 
-## Editar eventos desde la propia página
+Los eventos que aparecen en la web están en `data/eventos.json`.
 
-La carpeta `admin/` contiene Decap CMS, ya configurado para el repositorio `ImmerseCrafters/LuminescentTales`. Al entrar en el panel podrás iniciar sesión con GitHub y editar los eventos sin tocar código. Cada guardado crea un commit en el repositorio y GitHub Pages republica la web.
+1. Inicia sesión en GitHub con la cuenta **ImmerseCrafters**.
+2. Abre el enlace directo de edición:
+   **https://github.com/ImmerseCrafters/LuminescentTales/edit/main/data/eventos.json**
+3. Si GitHub no abre directamente el editor, pulsa el icono del lápiz.
+4. Cambia el título, la fecha y el texto entre comillas.
+5. Pulsa **Commit changes** y confirma el guardado en la rama `main`.
+6. Espera uno o dos minutos y recarga la web. Si todavía ves la versión
+   anterior, cierra y vuelve a abrir la pestaña para evitar la copia guardada
+   por el navegador.
 
-Solo puede editar quien tenga permiso de escritura en el repositorio. Si el repositorio es solo de ImmerseCrafters, solo editas tú.
+### Añadir un evento nuevo
 
-### Puesta en marcha del acceso OAuth
+Copia un bloque completo, pégalo antes del evento anterior y separa ambos
+bloques con una coma. Este es un ejemplo comentado para entender cada campo:
 
-GitHub Pages no ofrece inicio de sesión OAuth por sí solo, así que Decap CMS necesita un pequeño servicio de autenticación gratuito. Se configura una sola vez:
+```jsonc
+{
+  "eventos": [
+    {
+      // Título que se verá en la web.
+      "titulo": "Evento nuevo",
 
-1. Despliega un OAuth proxy para Decap CMS, por ejemplo en Cloudflare Workers o Netlify, siguiendo la guía oficial de Decap CMS para el backend de GitHub.
-2. En GitHub, con la cuenta ImmerseCrafters, crea una OAuth App en **Settings → Developer settings → OAuth Apps**:
-   - **Homepage URL:** `https://immersecrafters.github.io/LuminescentTales/`
-   - **Authorization callback URL:** la que indique el servicio OAuth que despliegues (normalmente termina en `/callback`).
-3. En el servicio OAuth, guarda el Client ID y el Client Secret de esa OAuth App como variables secretas. Nunca pongas el Client Secret en el repositorio.
-4. En `admin/config.yml`, descomenta `base_url` y `auth_endpoint` y pon la URL de tu servicio OAuth.
-5. Entra en **https://immersecrafters.github.io/LuminescentTales/admin/**, inicia sesión con la cuenta ImmerseCrafters y edita los eventos.
+      // Fecha o texto corto que aparecerá sobre el título.
+      "fecha": "20 de diciembre de 2026",
 
-Sin ese servicio OAuth, la web pública funciona igual; lo único que no funcionará todavía es el inicio de sesión del panel.
+      // Descripción breve del evento o la novedad.
+      "texto": "Texto que se verá en la web.",
 
-## Contenido editable
+      // true = visible en la web. false = oculto.
+      "publicado": true
+    }, // Esta coma separa un evento del siguiente.
+    {
+      "titulo": "La primera crónica está en camino",
+      "fecha": "Próximamente",
+      "texto": "Los eventos y novedades de Luminescent Tales aparecerán aquí.",
+      "publicado": true
+    }
+  ]
+}
+```
 
-- Eventos y novedades: `data/eventos.json`, editable desde `/admin/`.
-- Textos y personajes: `index.html` y `app.js`.
-- Imágenes: `assets/`.
+> Importante: el ejemplo anterior lleva comentarios para explicarlo. No copies
+> las líneas que empiezan por `//` dentro de `data/eventos.json`, porque ese
+> archivo debe contener solo JSON válido.
+
+La versión lista para copiar, sin comentarios, sería esta:
+
+```json
+{
+  "eventos": [
+    {
+      "titulo": "Evento nuevo",
+      "fecha": "20 de diciembre de 2026",
+      "texto": "Texto que se verá en la web.",
+      "publicado": true
+    },
+    {
+      "titulo": "La primera crónica está en camino",
+      "fecha": "Próximamente",
+      "texto": "Los eventos y novedades de Luminescent Tales aparecerán aquí.",
+      "publicado": true
+    }
+  ]
+}
+```
+
+### Reglas rápidas para no romper el archivo
+
+- No quites las comillas de `titulo`, `fecha` ni `texto`.
+- Entre dos eventos debe haber una coma: primero `},` y después `{`.
+- No pongas una coma después del último evento.
+- `true` significa publicado y visible. `false` lo oculta de la web.
+- Si un texto lleva comillas dentro, es mejor cambiarlas por «comillas
+  españolas» para no cerrar el texto antes de tiempo.
+- El evento que aparezca primero en la lista se mostrará primero en la web.
+
+### Ocultar o borrar un evento
+
+- Para ocultarlo sin borrarlo, cambia `"publicado": true` por
+  `"publicado": false`.
+- Para borrarlo, elimina su bloque completo, desde `{` hasta `}`, y revisa
+  que las comas entre los eventos restantes queden correctas.
+
+## Publicar la web desde cero
+
+1. Crea el repositorio `LuminescentTales` en la cuenta **ImmerseCrafters**.
+2. Descomprime el ZIP y sube **el contenido** a la rama `main`.
+3. Comprueba que en la raíz del repositorio quedan `index.html`,
+   `styles.css`, `app.js`, `README.md` y `.nojekyll`, junto a las carpetas
+   `assets/` y `data/`.
+4. En **Settings → Pages**, elige **Deploy from a branch**, rama `main` y
+   carpeta `/ (root)`.
+5. La web quedará publicada en
+   **https://immersecrafters.github.io/LuminescentTales/**.
+
+Si `index.html` queda dentro de una carpeta, la web no se verá en la dirección
+principal. Debe estar en la raíz del repositorio.
+
+## Qué contiene cada archivo
+
+- `index.html`: textos principales y estructura de la página.
+- `styles.css`: aspecto visual.
+- `app.js`: personajes, gestos, naturalezas y carga de eventos.
+- `data/eventos.json`: eventos y novedades editables manualmente.
+- `assets/`: carátula, imagen de los héroes y gestos de los personajes.
+- `.nojekyll`: archivo vacío que indica a GitHub Pages que publique la web tal
+  cual está.
+
+## Crédito
+
+**Luminescent Tales**, un RPG online de **ImmerseCrafters**.
